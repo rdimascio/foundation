@@ -1,0 +1,25 @@
+---
+import Base, { type Props as BaseProps } from "./base.astro";
+
+interface Props extends BaseProps {
+  src: string;
+}
+
+const { src, align = "left", className, ...props } = Astro.props;
+---
+
+<Base {...props} align={align} columns={2}>
+  <slot name="eyebrow" slot="eyebrow" />
+  <slot name="title" slot="title" />
+  <slot name="subtitle" slot="subtitle" />
+
+  <slot />
+
+  <Fragment slot="media">
+    <img
+      class="aspect-[3/2] w-full bg-gray-50 object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+      src={src}
+      alt=""
+    />
+  </Fragment>
+</Base>

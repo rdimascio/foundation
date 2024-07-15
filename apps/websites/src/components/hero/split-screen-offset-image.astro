@@ -1,0 +1,39 @@
+---
+import Base, { type Props as BaseProps } from "./base.astro";
+
+interface Props extends BaseProps {
+  src: string;
+}
+
+const {
+  src,
+  align = "left",
+  order = "media-last",
+  className,
+  ...props
+} = Astro.props;
+---
+
+<Base {...props} className="max-w-7xl" order={order} align={align}>
+  <div
+    class:list={[
+      `text-${align}`,
+      "mx-auto max-w-2xl lg:mx-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6 xl:grid-cols-1 xl:grid-rows-1 xl:gap-x-8",
+    ]}
+  >
+    <slot name="eyebrow" slot="eyebrow" />
+    <slot name="title" slot="title" />
+
+    <div class="mt-6 max-w-xl lg:mt-0 xl:col-end-1 xl:row-start-1">
+      <slot name="subtitle" slot="subtitle" />
+
+      <slot />
+    </div>
+
+    <img
+      src={src}
+      alt=""
+      class="mt-10 aspect-[6/5] w-full max-w-lg rounded-2xl object-cover sm:mt-16 lg:mt-0 lg:max-w-none xl:row-span-2 xl:row-end-2 xl:mt-36"
+    />
+  </div>
+</Base>

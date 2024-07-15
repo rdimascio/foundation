@@ -1,0 +1,16 @@
+---
+const { src } = Astro.props;
+---
+
+<div class="relative">
+  <img
+    src={src}
+    alt=""
+    class="aspect-[2/3] w-full rounded-xl bg-gray-900/5 object-cover shadow-lg"
+    onerror="this.src=null;this.onerror=null;"
+  />
+  <div
+    class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-gray-900/10"
+  >
+  </div>
+</div>

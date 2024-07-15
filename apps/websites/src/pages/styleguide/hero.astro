@@ -1,0 +1,360 @@
+---
+import Layout from "../../layouts/styleguide.astro";
+import Navbar from "../../components/_styleguide/navigation.astro";
+import Container from "../../components/_styleguide/container.astro";
+
+import Button from "../../components/button.astro";
+import Text from "../../components/text.astro";
+
+import Primitive from "../../components/hero/base.astro";
+import FullScreenGradient from "../../components/hero/full-screen-background-gradient.astro";
+import FullScreenImage from "../../components/hero/full-screen-background-image.astro";
+
+import SplitScreen from "../../components/hero/split-screen-background-image.astro";
+import SplitScreenTiles from "../../components/hero/split-screen-image-tiles.astro";
+import SplitScreenOffset from "../../components/hero/split-screen-offset-image.astro";
+---
+
+<Layout title="Styleguide">
+  <Navbar />
+
+  <main class="flex flex-col gap-6 mt-6 px-6">
+    <Container title="Default">
+      <Primitive>
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </Primitive>
+    </Container>
+
+    <Container title="Left">
+      <Primitive align="left">
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </Primitive>
+    </Container>
+
+    <Container title="Right">
+      <Primitive align="right">
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </Primitive>
+    </Container>
+
+    <Container title="Background Gradient">
+      <FullScreenGradient from="#ff80b5" to="#9089fc">
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </FullScreenGradient>
+    </Container>
+
+    <Container title="Full Screen Image">
+      <FullScreenImage
+        src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2830&q=80&blend=111827&sat=-100&exp=15&blend-mode=multiply"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-200",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-500"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </FullScreenImage>
+    </Container>
+
+    <Container title="Split Screen Image">
+      <SplitScreen
+        src="https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreen>
+    </Container>
+
+    <Container title="Split Screen Image">
+      <SplitScreen
+        align="right"
+        order="media-first"
+        src="https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreen>
+    </Container>
+
+    <Container title="Split Screen Angled Image">
+      <SplitScreen
+        align="left"
+        patterns={["angle"]}
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1587&q=80"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreen>
+    </Container>
+
+    <Container title="Split Screen Angled Image">
+      <SplitScreen
+        align="right"
+        patterns={["angle"]}
+        order="media-first"
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1587&q=80"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreen>
+    </Container>
+
+    <Container title="Split Screen Image Tiles">
+      <SplitScreenTiles
+        align="left"
+        patterns={["grid"]}
+        from="#ff80b5"
+        to="#9089fc"
+        src={[
+          "https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80",
+          "https://images.unsplash.com/photo-1485217988980-11786ced9454?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80",
+          "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=focalpoint&fp-x=.4&w=396&h=528&q=80",
+          "https://images.unsplash.com/photo-1670272504528-790c24957dda?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=left&w=400&h=528&q=80",
+          "https://images.unsplash.com/photo-1670272505284-8faba1c31f7d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80",
+        ]}
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={[
+            "text-lg",
+            "leading-8",
+            "text-gray-600",
+
+            // @TODO - use CSS to apply from parent
+            "sm:max-w-md lg:max-w-none",
+          ]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreenTiles>
+    </Container>
+
+    <Container title="Split Screen Offset Image">
+      <SplitScreenOffset
+        patterns={["gradient"]}
+        align="left"
+        src="https://images.unsplash.com/photo-1567532900872-f4e906cbf06a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1280&q=80"
+      >
+        <Text
+          as="h1"
+          slot="title"
+          class:list={[
+            "text-4xl sm:text-6xl",
+            "font-bold",
+            "tracking-tight",
+            "text-gray-900",
+            "max-w-2xl text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl lg:col-span-2 xl:col-auto",
+          ]}
+        >
+          Data to enrich your online business
+        </Text>
+        <Text
+          slot="subtitle"
+          class:list={["text-lg", "leading-8", "text-gray-600"]}
+        >
+          Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem
+          cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat
+          aliqua.
+        </Text>
+        <Button size="xlarge">Get started</Button>
+        <Button size="xlarge" intent="secondary">Learn more</Button>
+      </SplitScreenOffset>
+    </Container>
+  </main>
+</Layout>

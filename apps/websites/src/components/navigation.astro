@@ -1,0 +1,324 @@
+---
+import Close from "./menu/close.astro";
+import Open from "./menu/open.astro";
+
+const {
+  align = "right",
+  company = {},
+  items = [],
+  actions = [],
+  fullwidth = false,
+} = Astro.props;
+
+const classnames = {
+  item: "text-sm font-semibold leading-6 text-gray-900",
+  dialog: {
+    item: "-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50",
+  },
+};
+---
+
+<header class="bg-white" data-component="navigation">
+  <nav
+    class:list={[
+      "flex items-center justify-between",
+      "p-6 lg:px-8",
+      !fullwidth && "mx-auto max-w-7xl",
+    ]}
+    aria-label="Global"
+  >
+    {
+      align === "left" ? (
+        <>
+          <div class="flex items-center gap-x-12">
+            {company.logo ? (
+              <div class="flex lg:flex-1">
+                <a href="#" class="-m-1.5 p-1.5">
+                  {company.name && <span class="sr-only">{company.name}</span>}
+                  <img class="h-8 w-auto" src={company.logo} alt="" />
+                </a>
+              </div>
+            ) : (
+              company.name && <span class="sr-only">{company.name}</span>
+            )}
+            <div class="hidden lg:flex lg:gap-x-12">
+              {items.map(
+                ({ label, href, items: subItems }) =>
+                  (href || subItems?.length) && (
+                    <a href={href ?? "#"} class={classnames.item}>
+                      {label}
+                    </a>
+                  )
+              )}
+            </div>
+          </div>
+          <div class="flex lg:hidden">
+            <Open
+              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+              data-action="navigation:open"
+            >
+              Open main menu
+            </Open>
+          </div>
+          <div class="hidden lg:flex">
+            {actions.map(({ label }) => (
+              // @TODO - onClick
+              <a href="#" class={classnames.item}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="flex lg:flex-1">
+            {company.logo ? (
+              <a href="#" class="-m-1.5 p-1.5">
+                {company.name && <span class="sr-only">{company.name}</span>}
+                <img class="h-8 w-auto" src={company.logo} alt="" />
+              </a>
+            ) : (
+              company.name && <span class="sr-only">{company.name}</span>
+            )}
+          </div>
+          <div class="flex lg:hidden">
+            <Open
+              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+              data-action="navigation:open"
+            />
+          </div>
+        </>
+      )
+    }
+
+    {
+      align === "center" && (
+        <>
+          <div class="hidden lg:flex lg:gap-x-12">
+            {items.map(
+              ({ label, href, items: subItems }) =>
+                (href || subItems?.length) && (
+                  <a href={href ?? "#"} class={classnames.item}>
+                    {label}
+                  </a>
+                )
+            )}
+          </div>
+          <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+            {actions.map(({ label, action }) => (
+              <a href="#" class={classnames.item} data-action={action}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    {
+      align === "right" && (
+        <div class="hidden lg:flex lg:gap-x-12">
+          {items.map(
+            ({ label, href, items: subItems }) =>
+              (href || subItems?.length) && (
+                <a href={href ?? "#"} class={classnames.item}>
+                  {label}
+                </a>
+              )
+          )}
+
+          {actions.map(({ label, action }) => (
+            <a href="#" class={classnames.item} data-action={action}>
+              {label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </nav>
+
+  <div class="hidden lg:hidden" role="dialog" aria-modal="true">
+    <div
+      class="fixed inset-0 z-10 bg-slate-400 bg-opacity-25"
+      data-component="overlay"
+    >
+    </div>
+    <div
+      class="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+    >
+      <div class="flex items-center justify-between">
+        {
+          company.logo && (
+            <a href="#" class="-m-1.5 p-1.5">
+              {company.name && <span class="sr-only">{company.name}</span>}
+              <img class="h-8 w-auto" src={company.logo} alt="" />
+            </a>
+          )
+        }
+
+        <Close
+          className="-m-2.5 rounded-md p-2.5 text-gray-700"
+          data-action="navigation:close"
+        >
+          Close menu
+        </Close>
+      </div>
+      <div class="mt-6 flow-root">
+        <div class="-my-6 divide-y divide-gray-500/10">
+          <div class="space-y-2 py-6">
+            {
+              items.map(
+                ({ label, href, items: subItems }) =>
+                  (href || subItems?.length) && (
+                    <a href={href ?? "#"} class={classnames.dialog.item}>
+                      {label}
+                    </a>
+                  )
+              )
+            }
+          </div>
+          <div class="py-6">
+            {
+              actions.map(({ label, action }) => (
+                <a href="#" class={classnames.dialog.item} data-action={action}>
+                  {label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll('[data-component="navigation"]').forEach(($nav) => {
+    const $open = $nav.querySelector('[data-action="navigation:open"]');
+    const $close = $nav.querySelector('[data-action="navigation:close"]');
+    const $dialog = $nav.querySelector('[role="dialog"]');
+    const $body = document.body;
+
+    let currentFocus: HTMLElement | null = null;
+
+    const $focusables = $dialog?.querySelectorAll<
+      HTMLButtonElement | HTMLAnchorElement
+    >("button, a");
+    const [$first] = $focusables || [];
+    const $last = $focusables?.[$focusables.length - 1];
+
+    function openMenu() {
+      $dialog?.classList.remove("hidden");
+      $body.classList.add("overflow-hidden");
+
+      currentFocus = document.activeElement as HTMLElement;
+
+      $first?.focus();
+
+      window.addEventListener("keydown", closeOnEscape);
+      window.addEventListener("keydown", trapFocus);
+      setTimeout(() => {
+        window.addEventListener("click", closeOnClick);
+      });
+    }
+
+    function closeMenu() {
+      $nav?.querySelector('[role="dialog"]')?.classList.add("hidden");
+      $body.classList.remove("overflow-hidden");
+
+      currentFocus?.focus();
+
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("keydown", trapFocus);
+      window.removeEventListener("click", closeOnClick);
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    }
+
+    function closeOnClick(event: MouseEvent) {
+      const $target = event.target as HTMLElement;
+
+      if ($target?.dataset?.component === "overlay") {
+        closeMenu();
+      }
+    }
+
+    function trapFocus(event: KeyboardEvent) {
+      if (event.key === "Tab") {
+        if (event.shiftKey) {
+          if (document.activeElement === $first) {
+            event.preventDefault();
+            $last?.focus();
+          }
+        } else {
+          if (document.activeElement === $last) {
+            event.preventDefault();
+            $first?.focus();
+          }
+        }
+      }
+    }
+
+    $open?.addEventListener("click", openMenu);
+    $close?.addEventListener("click", closeMenu);
+  });
+</script>
+
+<!-- 
+<header class="bg-white">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
+    <div class="flex flex-1">
+      <div class="hidden lg:flex lg:gap-x-12">
+        <a href="#" class="text-sm font-semibold leading-6 text-gray-900">Product</a>
+        <a href="#" class="text-sm font-semibold leading-6 text-gray-900">Features</a>
+        <a href="#" class="text-sm font-semibold leading-6 text-gray-900">Company</a>
+      </div>
+      <div class="flex lg:hidden">
+        <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
+          <span class="sr-only">Open main menu</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <a href="#" class="-m-1.5 p-1.5">
+      <span class="sr-only">Your Company</span>
+      <img class="h-8 w-auto" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="">
+    </a>
+    <div class="flex flex-1 justify-end">
+      <a href="#" class="text-sm font-semibold leading-6 text-gray-900">Log in <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </nav>
+  <div class="lg:hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 z-10"></div>
+    <div class="fixed inset-y-0 left-0 z-10 w-full overflow-y-auto bg-white px-6 py-6">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-1">
+          <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
+            <span class="sr-only">Close menu</span>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <a href="#" class="-m-1.5 p-1.5">
+          <span class="sr-only">Your Company</span>
+          <img class="h-8 w-auto" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="">
+        </a>
+        <div class="flex flex-1 justify-end">
+          <a href="#" class="text-sm font-semibold leading-6 text-gray-900">Log in <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="mt-6 space-y-2">
+        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Product</a>
+        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Features</a>
+        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Company</a>
+      </div>
+    </div>
+  </div>
+</header> -->

@@ -1,0 +1,92 @@
+---
+import Base, { type Props as BaseProps } from "./base.astro";
+import Gradient, { type Props as GradientProps } from "../gradient.astro";
+
+import ImageTile from "./image-tile.astro";
+
+interface Props extends BaseProps {
+  src: string[];
+  from?: GradientProps["from"];
+  to?: GradientProps["to"];
+}
+
+const { src, from, to, align = "left", className, ...props } = Astro.props;
+
+const [first, ...groupOne] = src;
+const [second, third, ...groupTwo] = groupOne ?? [];
+const [fourth, fifth] = groupTwo ?? [];
+
+const useGradient = from && to;
+---
+
+<Base
+  {...props}
+  columns={2}
+  align={align}
+  className="relative w-full mx-0 max-w-xl lg:shrink-0 xl:max-w-2xl"
+>
+  <Fragment slot="header">
+    {
+      useGradient && (
+        <Gradient
+          from={from}
+          to={to}
+          path="polygon(63.1% 29.5%, 100% 17.1%, 76.6% 3%, 48.4% 0%, 44.6% 4.7%, 54.5% 25.3%, 59.8% 49%, 55.2% 57.8%, 44.4% 57.2%, 27.8% 47.9%, 35.1% 81.5%, 0% 97.7%, 39.2% 100%, 35.2% 81.4%, 97.2% 52.8%, 63.1% 29.5%)"
+          className="aspect-[801/1036] w-[50.0625rem]"
+          containerClassName="absolute left-1/2 right-0 top-0 -z-10 -ml-24 lg:ml-24 xl:ml-48"
+        />
+      )
+    }
+  </Fragment>
+
+  <slot name="eyebrow" slot="eyebrow" />
+  <slot name="title" slot="title" />
+  <slot name="subtitle" slot="subtitle" />
+
+  <slot />
+
+  <Fragment slot="media">
+    <div
+      class:list={[
+        "mt-14",
+        "pb-14",
+        "flex",
+        "justify-end",
+        "gap-8",
+        "sm:-mt-44 sm:justify-start sm:pl-20",
+        "lg:mt-0 lg:pl-0 lg:pt-14",
+      ]}
+    >
+      <div
+        class:list={[
+          "ml-auto",
+          "w-44",
+          "flex-none",
+          "space-y-8",
+          "pt-32",
+          "sm:ml-0 sm:pt-80",
+          "lg:order-first lg:pt-36",
+          "xl:order-none xl:pt-80",
+        ]}
+      >
+        <ImageTile src={first} />
+      </div>
+      {
+        second && (
+          <div class="mr-auto w-44 flex-none space-y-8 sm:mr-0 sm:pt-52 lg:pt-36">
+            <ImageTile src={second} />
+            {third && <ImageTile src={third} />}
+          </div>
+        )
+      }
+      {
+        fourth && (
+          <div class="w-44 flex-none space-y-8 pt-32 sm:pt-0">
+            <ImageTile src={fourth} />
+            {fifth && <ImageTile src={fifth} />}
+          </div>
+        )
+      }
+    </div>
+  </Fragment>
+</Base>

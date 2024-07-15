@@ -1,0 +1,11 @@
+---
+const { src, title, width = 158, height = 48 } = Astro.props;
+---
+
+<img
+  class="col-span-2 max-h-12 w-full object-contain lg:col-span-1"
+  src={src}
+  alt={title}
+  width={width}
+  height={height}
+/>

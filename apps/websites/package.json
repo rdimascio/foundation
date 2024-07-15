@@ -1,0 +1,42 @@
+{
+  "name": "websites",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sst:deploy": "sst deploy",
+    "sst:dev": "sst dev astro dev"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.5.10",
+    "@astrojs/tailwind": "^5.1.0",
+    "@aws-sdk/client-s3": "^3.540.0",
+    "@aws-sdk/s3-request-presigner": "^3.540.0",
+    "@heroicons/react": "^2.1.4",
+    "@iconify-json/feather": "^1.1.8",
+    "accessible-astro-components": "^2.3.6",
+    "astro": "^4.11.5",
+    "astro-compress": "^2.2.28",
+    "astro-icon": "^1.1.0",
+    "astro-sst": "^2.41.2",
+    "autoprefixer": "^10.4.19",
+    "class-variance-authority": "^0.7.0",
+    "hono": "^4.4.12",
+    "postcss": "^8.4.39",
+    "react-dom": "^18.3.1",
+    "sst": "^3.0.1",
+    "tailwind-merge": "^2.4.0",
+    "tailwindcss": "^3.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/ts-plugin": "^1.9.0",
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "@types/bun": "^1.1.6",
+    "@types/node": "^20.14.10",
+    "sass": "^1.77.7"
+  }
+}

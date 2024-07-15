@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cva, type VariantProps } from "class-variance-authority";
+import { twMerge } from "tailwind-merge";
+
+const defaultClasses = ["relative", "isolate", "overflow-hidden"];
+
+const container = cva(defaultClasses, {
+  variants: {
+    background: {
+      primary: ["bg-white dark:bg-black"],
+      inverse: ["bg-black dark:bg-white"],
+    },
+    size: {
+      condensed: ["container", "mx-auto"],
+    },
+  },
+  compoundVariants: [{ background: "primary" }],
+});
+
+export interface Props
+  extends HTMLAttributes<"div">,
+    VariantProps<typeof container> {
+  className?: string;
+}
+
+const { background = "primary", size, class: className } = Astro.props;
+---
+
+<div class={twMerge(container({ background, size }), className)}>
+  <slot />
+</div>

@@ -1,0 +1,14 @@
+{
+  "name": "foundation",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.5.3",
+    "@types/bun": "latest"
+  }
+}

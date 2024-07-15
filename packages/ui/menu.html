@@ -1,0 +1,160 @@
+<div class="menu">
+    <nav>
+        <a href="/"><img src="null" /></a>
+        
+        <div class="wrapper">
+            <ul>
+                <li><a href="/">About</a></li>
+                <li><a href="/">Services</a></li>
+                <li><a href="/">Contact</a></li>
+            </ul>
+            <button type="button" data-action="close-menu">Close</button>
+        </div>
+
+        <button type="button" data-action="open-menu">Menu</button>
+    </nav>
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .menu {
+            --bg: var(--menu-background, var(--primary-background-color, #FFF));
+            --color: var(--menu-color, var(--primary-link-color, #000));
+            --gap: var(--menu-gap, 12px);
+        }
+
+        .menu nav {
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            gap: var(--gap);
+            justify-content: space-between;
+            padding: var(--gap);
+        }
+
+        .menu .wrapper {
+            background: var(--bg);
+            display: none;
+        }
+
+        .menu .wrapper[data-state="open"] {
+            display: flex;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            display: flex;
+            align-items: center;
+            gap: var(--gap);
+            width: 100%;
+
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .menu a {
+            display: flex;
+        }
+        
+        .menu a,
+        .menu a:visited {
+            border-radius: 6px;
+            color: var(--color);
+            text-decoration: none;
+            padding: 10px 12px;
+        }
+
+        .menu a:not(:has(img)) {
+            transition: background 300ms ease-in-out, color 300ms ease-in-out;
+        }
+
+        .menu a:not(:has(img)):hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .menu button {
+            display: block;
+        }
+
+        .menu button[data-action="close-menu"] {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+        }
+
+        @media (min-width: 760px) {
+            .menu .wrapper {
+                display: flex;
+            }
+
+            .menu ul {
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+
+            .menu button {
+                display: none;
+            }
+
+            .menu .wrapper[data-state="open"] {
+                position: initial;
+            }
+        }
+
+        /**
+         * Alignment
+         */
+        .menu.start {
+            justify-content: flex-start;
+        }
+
+        .menu.center {
+            justify-content: center;
+        }
+
+        .menu.start li:first-child,
+        .menu.center li:first-child {
+            position: initial;
+        }
+
+        /**
+         * Sticky
+         */
+        .menu.sticky {
+            position: sticky;
+            top: 0;
+        }
+    </style>
+
+    <script>
+        const openers = document.querySelectorAll('[data-action="open-menu"]');
+        const closers = document.querySelectorAll('[data-action="close-menu"]');
+
+        openers.forEach(button => {
+            const list = button.previousElementSibling;
+
+            button.addEventListener('click', () => {
+                list.setAttribute('data-state', 'open');
+            });
+        });
+
+        closers.forEach(button => {
+            const list = button.parentElement
+
+            button.addEventListener('click', () => {
+                list.setAttribute('data-state', 'closed');
+            });
+        });
+    </script>
+</div>

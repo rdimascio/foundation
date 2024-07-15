@@ -1,0 +1,38 @@
+---
+import { twMerge } from "tailwind-merge";
+
+import Base, { type Props as BaseProps } from "./base.astro";
+import Gradient, { type Props as GradientProps } from "../gradient.astro";
+
+interface Props extends BaseProps, Omit<GradientProps, "path"> {}
+
+const { from, to, padding = "medium", className, ...props } = Astro.props;
+---
+
+<Base {...props} className={className}>
+  <Fragment slot="header">
+    <Gradient
+      from={from}
+      to={to}
+      path="polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"
+      className="relative aspect-[1155/678] w-[36.125rem] sm:w-[72.1875rem] -translate-x-1/2 rotate-[30deg] left-[calc(50%-11rem)] sm:left-[calc(50%-30rem)]"
+      containerClassName="inset-x-0 -z-10 -top-40 sm:-top-80"
+    />
+  </Fragment>
+
+  <slot name="eyebrow" slot="eyebrow" />
+  <slot name="title" slot="title" />
+  <slot name="subtitle" slot="subtitle" />
+
+  <slot />
+
+  <Fragment slot="footer">
+    <Gradient
+      from={from}
+      to={to}
+      path="polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"
+      className="relative aspect-[1155/678] w-[36.125rem] sm:w-[72.1875rem] -translate-x-1/2 left-[calc(50%+3rem)] sm:left-[calc(50%+36rem)]"
+      containerClassName="inset-x-0 -z-10 top-[calc(100%-13rem)] sm:top-[calc(100%-30rem)]"
+    />
+  </Fragment>
+</Base>

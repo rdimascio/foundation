@@ -1,0 +1,38 @@
+---
+import { twMerge } from "tailwind-merge";
+
+export interface Props {
+  from: string;
+  to: string;
+  path: string;
+  className?: string;
+  containerClassName?: string;
+}
+
+const {
+  from = "#ff80b5",
+  to = "#9089fc",
+  path,
+  className,
+  containerClassName,
+} = Astro.props;
+---
+
+<div
+  class={twMerge(
+    "absolute transform-gpu overflow-hidden blur-3xl",
+    containerClassName
+  )}
+  aria-hidden="true"
+>
+  <div
+    class={twMerge(
+      `from-[${from}]`,
+      `to-[${to}]`,
+      "bg-gradient-to-tr opacity-30",
+      className
+    )}
+    style=`clip-path: ${path}`
+  >
+  </div>
+</div>

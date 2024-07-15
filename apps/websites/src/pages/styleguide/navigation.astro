@@ -1,0 +1,49 @@
+---
+import Layout from "../../layouts/styleguide.astro";
+import Navbar from "../../components/_styleguide/navigation.astro";
+import Container from "../../components/_styleguide/container.astro";
+
+import Primitive from "../../components/navigation.astro";
+
+const company = {
+  name: "Your Company",
+  logo: "https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600",
+};
+
+const items = [
+  { label: "Product", href: "/product" },
+  { label: "Features", href: "/features" },
+  { label: "Marketplace", href: "/marketplace" },
+  { label: "Company", href: "/company" },
+];
+
+const actions = [{ label: "Contact" }];
+---
+
+<Layout title="Styleguide">
+  <Navbar />
+
+  <main>
+    <Container title="Default">
+      <Primitive company={company} items={items} actions={actions} />
+    </Container>
+
+    <Container title="Left">
+      <Primitive
+        company={company}
+        items={items}
+        actions={actions}
+        align="left"
+      />
+    </Container>
+
+    <Container title="Center">
+      <Primitive
+        company={company}
+        items={items}
+        actions={actions}
+        align="center"
+      />
+    </Container>
+  </main>
+</Layout>
