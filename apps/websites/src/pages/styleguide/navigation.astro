@@ -14,7 +14,13 @@ const items = [
   { label: "Product", href: "/product" },
   { label: "Features", href: "/features" },
   { label: "Marketplace", href: "/marketplace" },
-  { label: "Company", href: "/company" },
+  {
+    label: "Company",
+    items: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
 
 const actions = [{ label: "Contact" }];

@@ -2,6 +2,8 @@
 import Close from "./menu/close.astro";
 import Open from "./menu/open.astro";
 
+import Menu from "./menu/simple.astro";
+
 const {
   align = "right",
   company = {},
@@ -45,9 +47,12 @@ const classnames = {
               {items.map(
                 ({ label, href, items: subItems }) =>
                   (href || subItems?.length) && (
-                    <a href={href ?? "#"} class={classnames.item}>
-                      {label}
-                    </a>
+                    <>
+                      <a href={href ?? "#"} class={classnames.item}>
+                        {label}
+                      </a>
+                      {subItems?.length && <Menu items={subItems} />}
+                    </>
                   )
               )}
             </div>
